@@ -2,8 +2,11 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.*;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
+
+import java.io.File;
 
 public class Main extends Application {
 
@@ -24,6 +27,29 @@ public class Main extends Application {
         menu.getChildren().addAll(title, jugadoresBox, startBtn);
 
         Scene scene = new Scene(menu, 700, 650);
+
+        //PANTALLA DEL JUEGO
+
+        Pane root = new Pane();
+
+        ImageView board = new ImageView(
+            new Image(new File("C:\\Users\\empir\\OneDrive\\Escritorio\\SerpientesEscaleras\\SerpientesEscaleras\\src\\image\\descarga (2).jpg").toURI().toString())
+        );
+        board.setFitWidth(600);
+        board.setFitHeight(600);
+
+        Label status = new Label("Turno Jugador 1");
+        status.setLayoutY(610);
+
+        Button rollBtn = new Button("🎲 Tirar");
+        rollBtn.setLayoutX(620);
+        rollBtn.setLayoutY(120);
+
+        root.getChildren().addAll(board, status, rollBtn);
+
+        Scene gameScene = new Scene(root, 750, 650);
+
+        startBtn.setOnAction(e -> stage.setScene(gameScene));
 
         stage.setScene(scene);
         stage.setTitle("Juego");
