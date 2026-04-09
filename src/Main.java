@@ -51,6 +51,8 @@ public class Main extends Application {
 
         startBtn.setOnAction(e -> stage.setScene(gameScene));
 
+        GameController game = new GameController(root, status, jugadoresBox.getValue());
+
         stage.setScene(scene);
         stage.setTitle("Juego");
         stage.show();
