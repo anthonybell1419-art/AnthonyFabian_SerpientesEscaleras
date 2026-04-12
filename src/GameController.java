@@ -46,22 +46,19 @@ public class GameController {
         snakesLadders.put(9, 31);
         snakesLadders.put(21, 42);
         snakesLadders.put(28, 84);
-        snakesLadders.put(36, 44);
         snakesLadders.put(51, 67);
         snakesLadders.put(71, 91);
         snakesLadders.put(80, 100);
 
         // SERPIENTES
-        snakesLadders.put(16, 6);
-        snakesLadders.put(47, 26);
-        snakesLadders.put(49, 11);
-        snakesLadders.put(56, 53);
+        snakesLadders.put(17, 7);
+        snakesLadders.put(54, 34);
         snakesLadders.put(62, 19);
         snakesLadders.put(64, 60);
         snakesLadders.put(87, 24);
         snakesLadders.put(93, 73);
         snakesLadders.put(95, 75);
-        snakesLadders.put(98, 78);
+        snakesLadders.put(98, 79);
     }
 
     public void playTurn(int diceValue) {

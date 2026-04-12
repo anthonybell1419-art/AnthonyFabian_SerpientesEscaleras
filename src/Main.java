@@ -17,7 +17,7 @@ public class Main extends Application {
     StackPane menuRoot = new StackPane();
 
     ImageView fondo = new ImageView(
-        new Image(new File("C:\\Users\\empir\\OneDrive\\Escritorio\\SerpientesEscaleras\\SerpientesEscaleras\\src\\image\\descarga (9).jpg").toURI().toString())
+        new Image(new File("C:\\Users\\empir\\OneDrive\\Escritorio\\SerpientesEscaleras\\SerpientesEscaleras\\src\\image\\logo.png").toURI().toString())
     );
     fondo.setFitWidth(700);
     fondo.setFitHeight(650);
@@ -25,46 +25,67 @@ public class Main extends Application {
     VBox menu = new VBox(20);
     menu.setAlignment(Pos.CENTER);
 
-    Label title = new Label("🐍 Serpientes y Escaleras");
-    title.setStyle("-fx-font-size: 24px; -fx-text-fill: white;");
-
     ComboBox<Integer> jugadoresBox = new ComboBox<>();
     jugadoresBox.getItems().addAll(2, 3, 4);
     jugadoresBox.setValue(2);
 
     Button startBtn = new Button("Jugar");
 
-    menu.getChildren().addAll(title, jugadoresBox, startBtn);
+    menu.getChildren().addAll(jugadoresBox, startBtn);
 
     menuRoot.getChildren().addAll(fondo, menu);
 
     Scene menuScene = new Scene(menuRoot, 700, 650);
         
         //TABLERO
-        Pane root = new Pane();
+        BorderPane root = new BorderPane();
+
+        Pane gamePane = new Pane();
 
         ImageView board = new ImageView(
-            new Image(new File("C:\\Users\\empir\\OneDrive\\Escritorio\\SerpientesEscaleras\\SerpientesEscaleras\\src\\image\\descarga (2).jpg").toURI().toASCIIString())
+            new Image(new File("C:\\Users\\empir\\OneDrive\\Escritorio\\SerpientesEscaleras\\SerpientesEscaleras\\src\\image\\descarga (2).jpg").toURI().toString())
         );
 
         board.setFitWidth(600);
         board.setFitHeight(600);
 
-        Label status = new Label("Turno Jugador 1");
-        status.setLayoutY(610);
+        gamePane.getChildren().add(board);
+
+        root.setCenter(gamePane);
 
         ImageView diceView = new ImageView(
             new Image(new File("C:\\Users\\empir\\OneDrive\\Escritorio\\SerpientesEscaleras\\SerpientesEscaleras\\src\\image\\dragon_ball_1.png").toURI().toString())
         );
-        diceView.setFitWidth(80);
-        diceView.setFitHeight(80);
-        diceView.setLayoutX(620);
+
+        diceView.setFitWidth(100);
+        diceView.setFitHeight(100);
 
         Button rollBtn = new Button("🎲 Tirar");
-        rollBtn.setLayoutX(620);
-        rollBtn.setLayoutY(120);
 
-        root.getChildren().addAll(board, status, diceView, rollBtn);
+        VBox panel = new VBox(15);
+        panel.setPrefWidth(150);
+        panel.setStyle("-fx-background-color: #222; -fx-padding: 10;");
+
+        Label titulo = new Label("🎮 Juego");
+        titulo.setStyle("-fx-text-fill: white; -fx-font-size: 16px;");
+
+        Label status = new Label("Turno Jugador 1");
+        status.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+
+        panel.getChildren().addAll(titulo, status, diceView, rollBtn);
+
+        root.setRight(panel);
+
+        HBox bottom = new HBox();
+        bottom.setPrefHeight(40);
+        bottom.setStyle("-fx-background-color: #222; -fx-alignment: center;");
+
+        Label info = new Label("Bienvenido al juego");
+        info.setStyle("-fx-text-fill: white;");
+
+        bottom.getChildren().add(info);
+
+        root.setBottom(bottom);
 
         Scene gameScene = new Scene(root, 750, 650);
 
@@ -72,7 +93,7 @@ public class Main extends Application {
 
             int numPlayers = jugadoresBox.getValue();
 
-            GameController game = new GameController(root, status, numPlayers);
+            GameController game = new GameController(gamePane, status, numPlayers);
             Dice dice = new Dice(diceView);
 
             rollBtn.setOnAction(ev -> {
